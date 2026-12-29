@@ -9,6 +9,7 @@ public sealed class AuthSession : Entity
     public Guid UserId { get; private set; }
     public SessionClient Client { get; private set; }
     public string SecurityStamp { get; private set; } = null!;
+    // SHA-256 digest of the current random access generation (the JWT jti).
     public string AccessHash { get; private set; } = null!;
     public DateTimeOffset CreatedAtUtc { get; private set; }
     public DateTimeOffset AccessExpiresAtUtc { get; private set; }
